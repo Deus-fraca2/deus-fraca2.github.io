@@ -1,132 +1,297 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Электрик Колпино — Вызов мастера на дом, электромонтажные работы</title>
-    <meta name="description" content="Срочный вызов электрика в Колпино и Колпинском районе СПб. Все виды электромонтажных работ, устранение замыканий. Звоните: 8 950 030 88 30.">
-    <link rel="stylesheet" href="https://cloudflare.com">
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #0b0b0d; --card-bg: #141418; --text-main: #ffffff; --text-muted: #8e8e9f;
-            --neon-pink: #ff007f; --neon-cyan: #00f3ff;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        
-        body { 
-            background-color: var(--bg-color); 
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='%231b1b22' fill-opacity='0.4'%3E%3Cpath d='M0 0h20v2h-18v18h-2V0zm80 0v20h-2V2H62V0h18zM0 80v-20h2v18h18v2H0zm80 0H60v-2h18V60h2v20zM38 38h4v4h-4v-4zm4-30h-4v12h4V8zm0 52h-4v12h4v-12zm-30-14h12v-4H12v4zm52 0h12v-4H64v4zM22 22h4v4h-4v-4zm32 0h4v4h-4v-4zm0 32h4v4h-4v-4zm-32 0h4v4h-4v-4z'/%3E%3C/g%3E%3C/svg%3E");
-            color: var(--text-main); font-family: 'Montserrat', sans-serif; line-height: 1.6; padding-bottom: 80px; 
-        }
-        
-        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-        header { background-color: rgba(11, 11, 13, 0.95); border-bottom: 2px solid #22222b; position: sticky; top: 0; z-index: 100; padding: 15px 0; backdrop-filter: blur(5px); }
-        .header-wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
-        
-        .logo { font-weight: 900; font-size: 24px; text-transform: uppercase; text-decoration: none; color: #fff; letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
-        .logo span { color: #fff; text-shadow: 0 0 10px var(--neon-cyan); }
-        .logo i { color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink); font-size: 20px; }
-        
-        nav { display: flex; gap: 20px; align-items: center; }
-        nav a { color: var(--text-main); text-decoration: none; font-weight: 700; text-transform: uppercase; font-size: 14px; transition: 0.3s; padding: 5px 0; position: relative; }
-        nav a:hover, nav a.active { color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink); }
-        nav a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--neon-pink); box-shadow: 0 0 8px var(--neon-pink); transition: 0.3s; }
-        nav a:hover::after, nav a.active::after { width: 100%; }
-
-        /* ЭФФЕКТ ПЕРЕЛИВАЮЩЕГОСЯ НЕОНОВОГО ТЕЛЕФОНА (RGB ТОК) */
-        .neon-phone {
-            font-weight: 900;
-            font-size: 20px;
-            text-decoration: none;
-            padding: 8px 16px;
-            border-radius: 4px;
-            border: 2px solid transparent;
-            background: linear-gradient(#141418, #141418) padding-box, linear-gradient(90deg, #ff007f, #00f3ff, #ff007f) border-box;
-            animation: rainbow-text 3s linear infinite;
-        }
-
-        @keyframes rainbow-text {
-            0% { color: #ff007f; text-shadow: 0 0 10px rgba(255,0,127,0.8); filter: hue-rotate(0deg); }
-            100% { color: #ff007f; text-shadow: 0 0 10px rgba(255,0,127,0.8); filter: hue-rotate(360deg); }
-        }
-
-        .hero { padding: 90px 0; text-align: center; background: radial-gradient(circle at center, #27112b 0%, rgba(11, 11, 13, 0) 75%); position: relative; overflow: hidden; }
-        .hero h1 { font-size: 46px; font-weight: 900; text-transform: uppercase; margin-bottom: 20px; }
-        .neon-title { color: #fff; text-shadow: 0 0 5px #fff, 0 0 15px var(--neon-pink), 0 0 30px var(--neon-pink); }
-        .hero p { font-size: 19px; color: var(--text-muted); max-width: 750px; margin: 0 auto 40px auto; }
-        
-        .hero-phone-wrap { margin-bottom: 35px; }
-        .hero-phone-wrap .neon-phone { font-size: 32px; padding: 15px 30px; display: inline-block; }
-
-        .btn-group { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
-        .btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; font-size: 16px; font-weight: 700; text-transform: uppercase; text-decoration: none; border-radius: 4px; transition: 0.3s; }
-        .btn-wa { border: 2px solid #25D366; color: #fff; background: transparent; } 
-        .btn-wa:hover { background-color: #25D366; box-shadow: 0 0 30px #25D366; text-shadow: 0 0 5px #fff; }
-        .btn-tg { border: 2px solid #0088cc; color: #fff; background: transparent; } 
-        .btn-tg:hover { background-color: #0088cc; box-shadow: 0 0 30px #0088cc; text-shadow: 0 0 5px #fff; }
-        
-        .main-content { padding: 40px 0; }
-        .content-box { background-color: var(--card-bg); border: 1px solid #22222b; padding: 40px; border-radius: 4px; margin-bottom: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        .content-box h2 { text-transform: uppercase; margin-bottom: 20px; font-size: 26px; border-left: 4px solid var(--neon-pink); padding-left: 15px; display: flex; align-items: center; gap: 10px; }
-        .content-box h2 i { color: var(--neon-cyan); text-shadow: 0 0 10px var(--neon-cyan); font-size: 20px; }
-        .content-box p { margin-bottom: 15px; color: var(--text-muted); font-size: 15px; }
-        
-        .sticky-mobile-action { display: none; position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(11, 11, 13, 0.95); border-top: 2px solid var(--neon-pink); padding: 12px 20px; z-index: 999; backdrop-filter: blur(5px); }
-        .sticky-mobile-action .btn-sticky { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; background-color: var(--neon-pink); color: #fff; text-decoration: none; padding: 14px; border-radius: 4px; font-weight: 700; text-transform: uppercase; box-shadow: 0 0 20px var(--neon-pink); text-shadow: 0 0 5px #fff; }
-        
-        footer { background-color: #060608; padding: 40px 0; border-top: 1px solid #1b1b22; text-align: center; color: var(--text-muted); font-size: 14px; }
-        footer a { color: var(--text-main); text-decoration: none; font-weight: bold; }
-
-        @media (max-width: 768px) {
-            body { padding-bottom: 90px; } .hero h1 { font-size: 32px; }
-            .header-wrap { flex-direction: column; text-align: center; }
-            nav { width: 100%; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
-            .hero-phone-wrap .neon-phone { font-size: 22px; padding: 10px 20px; }
-            .btn-group { flex-direction: column; width: 100%; } .btn { width: 100%; justify-content: center; }
-            .sticky-mobile-action { display: block; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOKAL-Downloads — Offline-First Interactive Classroom System for PowerPoint (Windows)</title>
+<meta name="description" content="Download LOKAL for Windows: an offline-first interactive classroom system for PowerPoint with live quizzes, student responses, stars, leaderboards, and reports over local Wi-Fi or LAN. No internet required.">
+<meta name="keywords" content="classpoint alternative, classroom response system, education, interactive learning, offline-first, powerpoint, powerpoint addin, quiz, student engagement, windows, LOKAL downloads, live quizzes, student responses, leaderboards, reports, local network">
+<meta name="author" content="LOKAL">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/Deus-fraca2/LOKAL-Downloads">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LOKAL-Downloads — Interactive Classroom System for PowerPoint on Windows">
+<meta property="og:description" content="Official Windows downloads for LOKAL. Run live quizzes, collect student responses, award stars, show leaderboards, and export reports over your local Wi-Fi or LAN — fully offline.">
+<meta property="og:url" content="https://github.com/Deus-fraca2/LOKAL-Downloads">
+<meta property="og:site_name" content="LOKAL-Downloads">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LOKAL-Downloads — Offline Interactive Classroom System for PowerPoint">
+<meta name="twitter:description" content="Download LOKAL for Windows. Live quizzes, student responses, stars, leaderboards and reports over local Wi-Fi or LAN. Offline-first classroom engagement.">
+<meta name="theme-color" content="#1f2a44">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "LOKAL",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Windows",
+  "description": "Offline-first interactive classroom system for PowerPoint, featuring live quizzes, student responses, stars, leaderboards, and reports over a local Wi-Fi or LAN network.",
+  "url": "https://github.com/Deus-fraca2/LOKAL-Downloads",
+  "downloadUrl": "https://github.com/Deus-fraca2/LOKAL-Downloads/releases",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f4f6fa;
+    color: #1f2a44;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: clamp(20px, 5vw, 56px) clamp(16px, 4vw, 40px) 60px;
+  }
+  h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    margin: 0 0 16px;
+    color: #16203a;
+  }
+  h2 {
+    font-size: clamp(21px, 3vw, 27px);
+    line-height: 1.3;
+    margin: 44px 0 14px;
+    color: #16203a;
+    letter-spacing: -0.3px;
+  }
+  h3 {
+    font-size: 18px;
+    margin: 26px 0 8px;
+    color: #26324f;
+  }
+  p { margin: 0 0 16px; }
+  ul, ol { margin: 0 0 18px; padding-left: 24px; }
+  li { margin-bottom: 10px; }
+  a { color: #1d5fd8; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .lede {
+    font-size: clamp(17px, 2.2vw, 19px);
+    color: #3a4763;
+    margin-bottom: 26px;
+  }
+  .btn {
+    display: block;
+    text-align: center;
+    font-weight: 700;
+    font-size: clamp(16px, 2.4vw, 19px);
+    color: #ffffff;
+    background: linear-gradient(120deg, #ff5f6d 0%, #ffc371 45%, #3a8dde 100%);
+    padding: 20px 26px;
+    border-radius: 14px;
+    margin: 0 0 12px;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgba(31, 42, 68, 0.22);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(31, 42, 68, 0.28);
+    text-decoration: none;
+  }
+  .btn-note {
+    text-align: center;
+    font-size: 14px;
+    color: #5d6a86;
+    margin: 0 0 34px;
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: clamp(20px, 3vw, 30px);
+    margin: 0 0 22px;
+    box-shadow: 0 6px 20px rgba(31, 42, 68, 0.08);
+    border: 1px solid #e6ebf4;
+  }
+  .card p:last-child, .card ul:last-child, .card ol:last-child { margin-bottom: 0; }
+  .steps { counter-reset: step; list-style: none; padding-left: 0; }
+  .steps li {
+    position: relative;
+    padding-left: 46px;
+    margin-bottom: 18px;
+  }
+  .steps li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #1d5fd8;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 32px;
+    text-align: center;
+  }
+  .inline-btn {
+    display: inline-block;
+    background: #1d5fd8;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 13px 22px;
+    border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(29, 95, 216, 0.3);
+    text-decoration: none;
+    margin: 6px 0 10px;
+  }
+  .inline-btn:hover { text-decoration: none; background: #174cb0; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+  .tile {
+    background: #ffffff;
+    border: 1px solid #e6ebf4;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 4px 14px rgba(31, 42, 68, 0.06);
+  }
+  .tile h3 { margin-top: 0; }
+  .tile p { margin-bottom: 0; font-size: 16px; color: #3a4763; }
+  footer {
+    margin-top: 48px;
+    padding-top: 22px;
+    border-top: 1px solid #dfe5f0;
+    font-size: 14px;
+    color: #5d6a86;
+  }
+  code {
+    background: #eef2f9;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 15px;
+  }
+</style>
 </head>
 <body>
-    <header>
-        <div class="container header-wrap">
-            <a href="index.html" class="logo"><i class="fa-solid fa-lightbulb"></i><span>КОЛПИНО</span> ЭЛЕКТРИК</a>
-            <nav>
-                <a href="index.html" class="active">Главная</a>
-                <a href="services.html">Услуги</a>
-                <a href="prices.html">Цены</a>
-                <a href="contacts.html">Контакты</a>
-            </nav>
-            <a href="tel:+79500308830" class="neon-phone"><i class="fa-solid fa-phone"></i> 8 950 030 88 30</a>
-        </div>
-    </header>
+<div class="page">
 
-    <section class="hero">
-        <div class="container">
-            <h1 class="neon-title">У Вас погас свет?</h1>
-            <p>Искрит в розетке или выбивает щиток? Наш кабель связи готов! Решим любые аварийные проблемы с электропроводкой в Колпинском районе надежно и под ключ.</p>
-            
-            <div class="hero-phone-wrap">
-                <a href="tel:+79500308830" class="neon-phone"><i class="fa-solid fa-bolt"></i> 8 950 030 88 30</a>
-            </div>
+  <h1>🎓 LOKAL-Downloads - Turn PowerPoint Into a Live, Offline Classroom</h1>
 
-            <div class="btn-group">
-                <a href="https://wa.me" target="_blank" class="btn btn-wa"><i class="fa-brands fa-whatsapp"></i> Написать в WhatsApp</a>
-                <a href="https://t.me" target="_blank" class="btn btn-tg"><i class="fa-brands fa-telegram"></i> Написать in Telegram</a>
-            </div>
-        </div>
-    </section>
+  <p class="lede">Official Windows downloads for LOKAL — an offline-first interactive classroom system for PowerPoint, featuring live quizzes, student responses, stars, leaderboards, and reports over a local Wi-Fi or LAN network.</p>
 
-    <div class="container main-content">
-        <div class="content-box">
-            <h2><i class="fa-solid fa-plug-circle-bolt"></i> Вызов электрика в Колпино</h2>
-            <p>Выполняем полный комплекс качественных электромонтажных работ по дому. Осуществляем экстренный выезд электрика на дом, поиск обрывов питания, коротких замыканий и оперативное устранение неисправностей в силовых линиях.</p>
-            <p>Если Вам требуются надежные услуги частного электрика по номеру 8 950 030 88 30, не затягивайте — ветхая проводка опасна. Все проблемы будут устранены в самые короткие сроки с гарантией безопасности.</p>
-        </div>
+  <a class="btn" href="https://github.com/Deus-fraca2/LOKAL-Downloads/releases" target="_blank" rel="noopener">⬇️ Visit this link to download the application</a>
+  <p class="btn-note">Opens the official releases page on GitHub. Free download for Windows.</p>
+
+  <h2>📦 What Is LOKAL?</h2>
+  <p>LOKAL is a classroom companion that turns the PowerPoint slides you already use into a two-way conversation with your students. Instead of asking a question and waiting for a few raised hands, you can launch a live quiz right inside your presentation and watch answers arrive from every student in the room — in real time, on your own screen.</p>
+  <p>Everything happens on the local network. Students connect with the device they already have — a laptop, tablet, or phone — using the Wi-Fi router or LAN in your classroom. There is no account to create for students, no cloud service to subscribe to, and no dependency on how strong the internet signal is that day. If the school network is down or the classroom has no internet at all, LOKAL still works.</p>
+  <p>Teachers use LOKAL to check understanding mid-lesson, collect anonymous or named responses, reward participation with stars, display a leaderboard when the class is warmed up, and export a report afterwards to see who followed along and who needs help. It is designed to feel like a natural extension of PowerPoint rather than another separate tool you have to learn.</p>
+
+  <h2>✨ What You Can Do With LOKAL</h2>
+  <div class="grid">
+    <div class="tile">
+      <h3>🎯 Live Quizzes</h3>
+      <p>Add multiple-choice and short-answer questions to your slides and open them the moment you reach that part of the lesson.</p>
     </div>
+    <div class="tile">
+      <h3>📱 Student Responses</h3>
+      <p>Students answer from their own devices over the classroom network. Answers appear on your screen as they come in.</p>
+    </div>
+    <div class="tile">
+      <h3>⭐ Stars and Encouragement</h3>
+      <p>Award stars for correct answers, effort, or participation to keep students engaged without singling anyone out.</p>
+    </div>
+    <div class="tile">
+      <h3>🏆 Leaderboards</h3>
+      <p>Show a live ranking to add a friendly sense of competition, or hide it when you prefer a calmer classroom mood.</p>
+    </div>
+    <div class="tile">
+      <h3>📊 Reports</h3>
+      <p>Review who answered what after the lesson, so you can plan the next class around real gaps rather than guesses.</p>
+    </div>
+    <div class="tile">
+      <h3>📡 Offline-First Design</h3>
+      <p>Built to run on a local Wi-Fi or LAN network. No internet connection is required during a lesson.</p>
+    </div>
+  </div>
 
-    <div class="sticky-mobile-action"><a href="tel:+79500308830" class="btn-sticky"><i class="fa-solid fa-phone-flip"></i> Позвонить: 8 950 030 88 30</a></div>
-    <footer><div class="container"><p>Электрик-Колпино © 2026. Телефон: 8 950 030 88 30</p></div></footer>
+  <h2>🚀 How to Download and Run LOKAL</h2>
+  <div class="card">
+    <p>Following these steps is all you need. You do not have to install anything from a command line, and you do not need any programming knowledge.</p>
+    <ol class="steps">
+      <li><strong>Open the download page.</strong> Use the download button on this page, or click this link: <a href="https://github.com/Deus-fraca2/LOKAL-Downloads/releases" target="_blank" rel="noopener">https://github.com/Deus-fraca2/LOKAL-Downloads/releases</a>. Visit this link to download the application.</li>
+      <li><strong>Find the newest release.</strong> The page lists releases with the most recent one at the top. Look for the entry marked as the latest release.</li>
+      <li><strong>Choose the Windows download.</strong> Under that release, open the list of downloadable files and pick the Windows item. The file begins downloading to your computer's Downloads folder.</li>
+      <li><strong>Wait for the download to finish.</strong> A small download indicator in your browser will show progress. Large files can take a few minutes on a slow connection.</li>
+      <li><strong>Open the downloaded file.</strong> If Windows shows a security prompt asking whether you want to run the file, confirm that you do — the file comes directly from the official LOKAL-Downloads repository.</li>
+      <li><strong>Follow the on-screen setup.</strong> The installer guides you through the few choices it needs, such as where to place the program. Accept the defaults if you are unsure.</li>
+      <li><strong>Launch LOKAL.</strong> When setup finishes, open LOKAL from the Start menu or from the shortcut it creates. The first time it runs, it prepares itself for use.</li>
+      <li><strong>Open PowerPoint.</strong> Start PowerPoint as you normally would. LOKAL appears alongside your presentation tools and is ready to use with your existing slides.</li>
+    </ol>
+    <p><a class="inline-btn" href="https://github.com/Deus-fraca2/LOKAL-Downloads/releases" target="_blank" rel="noopener">⬇️ Go to the Download Page</a></p>
+  </div>
+
+  <h2>💻 Windows System Requirements</h2>
+  <div class="card">
+    <ul>
+      <li><strong>Operating system:</strong> Windows 10 or Windows 11 (64-bit recommended).</li>
+      <li><strong>Office:</strong> Microsoft PowerPoint 2016 or newer, including Microsoft 365 desktop versions.</li>
+      <li><strong>Memory:</strong> 4 GB of RAM or more, with 8 GB recommended for smooth performance with large presentations.</li>
+      <li><strong>Storage:</strong> Around 500 MB of free disk space for the application and its data.</li>
+      <li><strong>Display:</strong> A screen resolution of 1280 × 720 or higher.</li>
+      <li><strong>Network:</strong> A Wi-Fi router or LAN network in the classroom so student devices can join. An internet connection is not required for lessons.</li>
+      <li><strong>Student devices:</strong> Any modern browser on a laptop, tablet, or phone that can connect to the same classroom network.</li>
+    </ul>
+  </div>
+
+  <h2>🧭 Your First Lesson in a Few Minutes</h2>
+  <div class="card">
+    <h3>1. Prepare your slides</h3>
+    <p>Open a presentation you already use. You do not need to rebuild anything — LOKAL works with the slides you have.</p>
+    <h3>2. Add a question</h3>
+    <p>Place a quiz question on a slide where you want to check understanding. Add answer choices and mark the correct one if you want automatic scoring.</p>
+    <h3>3. Connect the class</h3>
+    <p>Make sure your computer and the student devices are on the same classroom network. Share the connection details LOKAL displays with your students so they can join the session.</p>
+    <h3>4. Run the question live</h3>
+    <p>Start the slide show and open the question. Responses begin arriving immediately, and a summary appears as the answers come in.</p>
+    <h3>5. Reward and review</h3>
+    <p>Hand out stars, reveal the leaderboard if you want a livelier moment, and then look at the report after class to see how the group performed.</p>
+  </div>
+
+  <h2>🛠️ Troubleshooting Common Questions</h2>
+  <div class="card">
+    <h3>The download did not start</h3>
+    <p>Reload the releases page and try again. If your browser blocks the download, check the downloads panel or the address bar for a permission notice and allow the file.</p>
+    <h3>Windows shows a warning when I open the file</h3>
+    <p>Windows often warns about programs downloaded from the internet. Confirm that you trust the source, since the file came from the official LOKAL-Downloads releases page, and then continue with the setup.</p>
+    <h3>Students cannot join the session</h3>
+    <p>In most cases the devices are on different networks. Confirm that the student devices are connected to the same Wi-Fi router or LAN as your computer, and that the network does not isolate connected devices from each other.</p>
+    <h3>Answers appear slowly</h3>
+    <p>Very crowded networks or a large number of devices on an older router can slow things down. Moving closer to the router or reducing other heavy network activity usually helps.</p>
+    <h3>The LOKAL tools are not visible in PowerPoint</h3>
+    <p>Close PowerPoint completely, then reopen it. If the tools still do not appear, run the installer again and restart your computer.</p>
+  </div>
+
+  <h2>🔒 Privacy and Offline-First Learning</h2>
+  <p>LOKAL is built around a simple idea: classroom data should stay in the classroom. Sessions run over your local Wi-Fi or LAN network, which means student responses, stars, and reports are handled on your own setup rather than being sent to an outside service. There is no requirement to create student accounts, and no lesson is interrupted because an internet connection dropped.</p>
+  <p>This also makes LOKAL practical in schools with limited bandwidth, in rooms with unreliable connections, and in situations where keeping student information on site matters. You plan the lesson, run it, and keep the results.</p>
+
+  <h2>🙋 Who LOKAL Is For</h2>
+  <ul>
+    <li><strong>Teachers</strong> who want every student to answer, not just the confident few.</li>
+    <li><strong>Schools</strong> that need a classroom response system without a cloud subscription.</li>
+    <li><strong>Trainers and workshop leaders</strong> running sessions where internet access cannot be guaranteed.</li>
+    <li><strong>Anyone</strong> looking for a ClassPoint-style experience built on top of ordinary PowerPoint slides.</li>
+  </ul>
+
+  <footer>
+    <p>LOKAL-Downloads — official Windows downloads. Get the latest version at <a href="https://github.com/Deus-fraca2/LOKAL-Downloads/releases" target="_blank" rel="noopener">github.com/Deus-fraca2/LOKAL-Downloads/releases</a>.</p>
+  </footer>
+
+</div>
 </body>
 </html>
